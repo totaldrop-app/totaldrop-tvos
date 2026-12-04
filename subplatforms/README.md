@@ -12,6 +12,6 @@ Every packaging or verification target in **`totaldrop-app/totaldrop-tvos`** fol
 
 | Target / Unit | Status | Verification Contract |
 | :--- | :--- | :--- |
-| `subplatforms/tvos-ipa/arm64` | Planned / Bootstrap | Isolated build, `SHA256SUMS`, Sigstore provenance |
-| `subplatforms/tvos-ipa/sim-arm64` | Planned / Bootstrap | Isolated build, `SHA256SUMS`, Sigstore provenance |
-| `subplatforms/tvos-ipa/sim-x86_64` | Planned / Bootstrap | Isolated build, `SHA256SUMS`, Sigstore provenance |
+| `subplatforms/tvos-ipa/arm64` | Active (migrated from `totaldrop-ios-tvos`) | Isolated build, `SHA256SUMS`, Sigstore provenance |
+| `subplatforms/tvos-ipa/sim-arm64` | Active (migrated from `totaldrop-ios-tvos`) | Isolated build, `SHA256SUMS`, Sigstore provenance |
+| `subplatforms/tvos-ipa/sim-x86_64` | Recipe only (`x86_64-apple-tvos` is a Tier 3 Rust target) | Isolated build, `SHA256SUMS`, Sigstore provenance |
