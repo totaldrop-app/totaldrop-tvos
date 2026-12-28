@@ -101,6 +101,16 @@ public final class TvAppModel {
     }
 }
 
+extension View {
+    func tvCardButtonStyle() -> some View {
+        #if os(tvOS)
+        self.buttonStyle(.card)
+        #else
+        self.buttonStyle(.bordered)
+        #endif
+    }
+}
+
 @main
 public struct TotalDropTVApp: App {
     @State private var model = TvAppModel()
