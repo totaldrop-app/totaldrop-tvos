@@ -65,7 +65,7 @@ public struct TvReceiveView: View {
                         .padding(.horizontal, 36)
                         .padding(.vertical, 18)
                 }
-                .buttonStyle(.card)
+                .tvCardButtonStyle()
                 .focused($focusedSlot, equals: .primaryAction)
                 .disabled(model.codeInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
@@ -77,7 +77,7 @@ public struct TvReceiveView: View {
                         .padding(.horizontal, 32)
                         .padding(.vertical, 18)
                 }
-                .buttonStyle(.card)
+                .tvCardButtonStyle()
                 .focused($focusedSlot, equals: .cancelAction)
             }
         }
@@ -96,7 +96,7 @@ public struct TvReceiveView: View {
                     .padding(.horizontal, 36)
                     .padding(.vertical, 16)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .cancelAction)
         }
         .defaultFocus($focusedSlot, .cancelAction)
@@ -118,7 +118,7 @@ public struct TvReceiveView: View {
                 .padding(28)
                 .frame(maxWidth: 960, alignment: .leading)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .verificationCard)
 
             VStack(spacing: 8) {
@@ -140,7 +140,7 @@ public struct TvReceiveView: View {
                         .padding(.horizontal, 42)
                         .padding(.vertical, 18)
                 }
-                .buttonStyle(.card)
+                .tvCardButtonStyle()
                 .focused($focusedSlot, equals: .primaryAction)
 
                 Button(role: .destructive) {
@@ -151,7 +151,7 @@ public struct TvReceiveView: View {
                         .padding(.horizontal, 42)
                         .padding(.vertical, 18)
                 }
-                .buttonStyle(.card)
+                .tvCardButtonStyle()
                 .focused($focusedSlot, equals: .cancelAction)
             }
         }
@@ -177,7 +177,7 @@ public struct TvReceiveView: View {
                     .padding(.horizontal, 36)
                     .padding(.vertical, 16)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .cancelAction)
         }
     }
@@ -198,7 +198,7 @@ public struct TvReceiveView: View {
                     .padding(.horizontal, 42)
                     .padding(.vertical, 16)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .primaryAction)
         }
         .defaultFocus($focusedSlot, .primaryAction)
@@ -219,7 +219,7 @@ public struct TvReceiveView: View {
                     .padding(.horizontal, 42)
                     .padding(.vertical, 16)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .primaryAction)
         }
         .defaultFocus($focusedSlot, .primaryAction)

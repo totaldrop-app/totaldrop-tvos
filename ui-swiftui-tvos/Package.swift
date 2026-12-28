@@ -9,6 +9,7 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [
         .tvOS(.v18),
+        .macOS(.v14),
     ],
     products: [
         .library(
@@ -25,7 +26,7 @@ let package = Package(
             ],
             linkerSettings: [
                 .linkedFramework("SwiftUI"),
-                .linkedFramework("UIKit"),
+                .linkedFramework("UIKit", .when(platforms: [.tvOS])),
                 .linkedFramework("CoreImage"),
             ]
         ),

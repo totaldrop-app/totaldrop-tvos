@@ -61,7 +61,7 @@ public struct TvSendView: View {
                 .padding(28)
                 .frame(maxWidth: 760, alignment: .leading)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .codeBanner)
 
             Button {
@@ -72,7 +72,7 @@ public struct TvSendView: View {
                     .padding(.horizontal, 44)
                     .padding(.vertical, 20)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .primaryAction)
         }
         .defaultFocus($focusedSlot, .primaryAction)
@@ -95,7 +95,7 @@ public struct TvSendView: View {
                     }
                     .padding(36)
                 }
-                .buttonStyle(.card)
+                .tvCardButtonStyle()
                 .focused($focusedSlot, equals: .codeBanner)
 
                 Button {} label: {
@@ -116,7 +116,7 @@ public struct TvSendView: View {
                     }
                     .padding(28)
                 }
-                .buttonStyle(.card)
+                .tvCardButtonStyle()
                 .focused($focusedSlot, equals: .qrCard)
             }
 
@@ -128,7 +128,7 @@ public struct TvSendView: View {
                     .padding(.horizontal, 40)
                     .padding(.vertical, 16)
             }
-            .buttonStyle(.card)
+            .tvCardButtonStyle()
             .focused($focusedSlot, equals: .cancelAction)
         }
         .defaultFocus($focusedSlot, .qrCard)
