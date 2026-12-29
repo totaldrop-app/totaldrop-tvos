@@ -115,6 +115,30 @@ jobs:
         run: cargo build --release --locked -p totaldrop-apple-mobile-bridge --target aarch64-apple-tvos
       - name: Build Rust bridge (aarch64-apple-tvos-sim)
         run: cargo build --release --locked -p totaldrop-apple-mobile-bridge --target aarch64-apple-tvos-sim
+      - name: Compile Swift 6 TotalDropTV (macOS host)
+        run: swift build --package-path ui-swiftui-tvos --configuration release
+      - name: Compile Swift 6 TotalDropTV (tvOS & tvOS Simulator)
+        working-directory: ui-swiftui-tvos
+        run: |
+          if ! xcrun --sdk appletvos --show-sdk-path >/dev/null 2>&1; then
+            echo "::error::appletvos SDK is not installed on this runner image; TotalDropTV cannot be compiled"
+            exit 1
+          fi
+          if ! xcrun --sdk appletvsimulator --show-sdk-path >/dev/null 2>&1; then
+            echo "::error::appletvsimulator SDK is not installed on this runner image; TotalDropTV cannot be compiled"
+            exit 1
+          fi
+          xcodebuild -list
+          xcodebuild build \
+            -scheme TotalDropTV \
+            -destination "generic/platform=tvOS" \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO
+          xcodebuild build \
+            -scheme TotalDropTV \
+            -destination "generic/platform=tvOS Simulator" \
+            -configuration Release \
+            CODE_SIGNING_ALLOWED=NO
       - name: Validate tvOS packaging scripts, 35-locale xcstrings & subplatform units
         run: |
           for script in target-tvos-*/*.sh; do
