@@ -8,8 +8,6 @@
   <string>TotalDrop</string>
   <key>CFBundleExecutable</key>
   <string>TotalDropTV</string>
-  <key>CFBundleIconName</key>
-  <string>AppIcon</string>
   <key>CFBundleIdentifier</key>
   <string>app.totaldrop.tvos</string>
   <key>CFBundleInfoDictionaryVersion</key>
@@ -32,18 +30,5 @@
   <array>
     <string>arm64</string>
   </array>
-  <key>CFBundleURLTypes</key>
-  <array>
-    <dict>
-      <key>CFBundleURLName</key>
-      <string>app.totaldrop.tvos.url</string>
-      <key>CFBundleURLSchemes</key>
-      <array>
-        <string>totaldrop</string>
-      </array>
-    </dict>
-  </array>
-  <key>NSLocalNetworkUsageDescription</key>
-  <string>TotalDrop connects directly to nearby devices on your local network so encrypted transfers stay fast and private.</string>
 </dict>
 </plist>
