@@ -69,9 +69,26 @@ jobs:
               for line in codeowners
           ), "CODEOWNERS must enforce '* @sadikkuzu @ozdil'"
 
+          forbidden_latest = "macos" + "-latest"
+          forbidden_macos15 = "macos" + "-15"
+          forbidden_xcode16 = "Xcode" + "_16.4"
           for wf in sorted(Path(".github/workflows").glob("*.yml")):
-              data = yaml.safe_load(wf.read_text(encoding="utf-8"))
+              text = wf.read_text(encoding="utf-8")
+              data = yaml.safe_load(text)
               assert isinstance(data, dict) and data, f"Invalid YAML workflow: {wf}"
+              code_lines = "\n".join(
+                  ln for ln in text.splitlines() if not ln.lstrip().startswith("#")
+              )
+              for token in (forbidden_latest, forbidden_macos15, forbidden_xcode16):
+                  assert token not in code_lines, f"Forbidden runner/Xcode token {token} violates ADR 0009 in {wf}"
+
+          for recipe in sorted(Path("subplatforms").glob("*/*/RECIPE.toml")):
+              text = recipe.read_text(encoding="utf-8")
+              code_lines = "\n".join(
+                  ln for ln in text.splitlines() if not ln.lstrip().startswith("#")
+              )
+              for token in (forbidden_latest, forbidden_macos15):
+                  assert token not in code_lines, f"Forbidden runner token {token} violates ADR 0009 in {recipe}"
 
           print("Governance and workflow checks passed for totaldrop-tvos.")
           PY
@@ -85,7 +102,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest, ubuntu-24.04-arm]
+        os: [macos-26, ubuntu-latest, ubuntu-24.04-arm]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -103,7 +120,7 @@ jobs:
 
   tvos-targets:
     name: tvOS Targets (Apple TV arm64 + Simulator arm64)
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -113,6 +130,20 @@ jobs:
         run: |
           rustup show active-toolchain || rustup toolchain install
           rustup target add aarch64-apple-tvos aarch64-apple-tvos-sim
+          xcodebuild -version
+          xcodebuild -showsdks
+          python3 - <<'PY'
+          import re, subprocess, sys
+          ver_out = subprocess.check_output(["xcodebuild", "-version"], text=True)
+          m_xcode = re.search(r"Xcode\s+(\d+)(?:\.|\b)", ver_out)
+          if not m_xcode or int(m_xcode.group(1)) < 26:
+              sys.exit(f"Expected Xcode >= 26, got: {ver_out.strip()}")
+          sdk_out = subprocess.check_output(["xcodebuild", "-showsdks"], text=True)
+          tv_sdks = [int(v) for v in re.findall(r"appletvos(\d+)\.", sdk_out)]
+          if not tv_sdks or max(tv_sdks) < 26:
+              sys.exit(f"Expected appletvos SDK >= 26, got:\n{sdk_out}")
+          print(f"Verified Xcode {m_xcode.group(1)} and appletvos SDK {max(tv_sdks)}.")
+          PY
       - name: Build Rust bridge (aarch64-apple-tvos)
         run: cargo build --release --locked -p totaldrop-apple-mobile-bridge --target aarch64-apple-tvos
       - name: Build Rust bridge (aarch64-apple-tvos-sim)
